@@ -1,0 +1,32 @@
+<!-- filepath: c:\Users\Public\Downloads\web-dev\web-deep\views\admin-orders.ejs -->
+<h2 class="text-2xl font-bold mb-6">All Orders</h2>
+<table class="min-w-full bg-white mb-8">
+  <thead>
+    <tr>
+      <th class="py-2 px-4 border">Order ID</th>
+      <th class="py-2 px-4 border">User</th>
+      <th class="py-2 px-4 border">Amount</th>
+      <th class="py-2 px-4 border">Items</th>
+      <th class="py-2 px-4 border">Address</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% orders.forEach(order => { %>
+      <tr>
+        <td class="py-2 px-4 border"><%= order._id %></td>
+        <td class="py-2 px-4 border"><%= order.user && order.user.email ? order.user.email : 'N/A' %></td>
+        <td class="py-2 px-4 border">₹<%= order.amount %></td>
+        <td class="py-2 px-4 border">
+          <ul>
+            <% order.items.forEach(item => { %>
+              <li>
+                <%= item.product ? item.product.name : 'Product deleted' %> x <%= item.qty %>
+              </li>
+            <% }) %>
+          </ul>
+        </td>
+        <td class="py-2 px-4 border"><%= order.address %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Students</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+<h1 class="text-2xl font-bold mb-6">Manage Students</h1>
+
+<div class="mb-6">
+  <label>Branch:</label>
+  <input type="text" id="branch" class="border px-2 py-1 rounded mr-2">
+  <label>Section:</label>
+  <input type="text" id="section" class="border px-2 py-1 rounded mr-2">
+  <button id="loadBtn" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Load Students</button>
+</div>
+
+<table class="table-auto w-full border-collapse border">
+<thead>
+<tr class="bg-gray-200">
+<th class="border px-2 py-1">Student ID</th>
+<th class="border px-2 py-1">Name</th>
+<th class="border px-2 py-1">Attendance</th>
+<th class="border px-2 py-1">Actions</th>
+</tr>
+</thead>
+<tbody id="studentsTable"></tbody>
+</table>
+
+<script>
+  // Use same origin for API calls to avoid hard-coded host/port
+  const apiBase = window.location.origin;
+
+  async function loadStudents(){
+    const branch = document.getElementById('branch').value.trim();
+    const section = document.getElementById('section').value.trim();
+    if(!branch || !section){ alert('Enter both branch and section'); return; }
+
+    try{
+      const url = `${apiBase}/api/admin/students?branch=${encodeURIComponent(branch)}&section=${encodeURIComponent(section)}`;
+      const res = await fetch(url, { credentials: 'include' });
+      if(!res.ok) throw new Error('Failed to fetch students');
+      const students = await res.json();
+      const tbody = document.getElementById('studentsTable');
+      tbody.innerHTML = '';
+
+      students.forEach(s=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="border px-2 py-1">${s.studentId}</td>
+          <td class="border px-2 py-1">${s.name}</td>
+          <td class="border px-2 py-1" id="att-${s._id}">${s.attendance || 0}%</td>
+          <td class="border px-2 py-1">
+            <button onclick="markAttendance('${s._id}', true)" class="bg-green-500 text-white px-2 py-1 rounded mr-1">Present</button>
+            <button onclick="markAttendance('${s._id}', false)" class="bg-red-500 text-white px-2 py-1 rounded">Absent</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+    }catch(err){
+      alert(err.message || 'Error loading students');
+    }
+  }
+
+  async function markAttendance(studentId, present){
+    try{
+      const url = `${apiBase}/api/admin/attendance/manual`;
+      const res = await fetch(url,{
+        method:'POST',
+        credentials: 'include',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({ studentId, present })
+      });
+      const data = await res.json();
+      if(res.ok){
+        alert(data.message);
+        const el = document.getElementById(`att-${studentId}`);
+        if(el) el.innerText = (data.newPercentage ?? 0) + '%';
+      }else{
+        alert(data.message || 'Failed to mark attendance');
+      }
+    }catch(err){
+      alert('Error marking attendance');
+      console.error(err);
+    }
+  }
+
+  document.getElementById('loadBtn').addEventListener('click', loadStudents);
+</script>
+</body>
+</html>

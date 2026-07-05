@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<div class="bg-white p-8 rounded shadow-md w-full max-w-md">
+<h2 class="text-2xl font-bold mb-6 text-center">Student Registration</h2>
+<form id="registerForm" class="space-y-4">
+<input type="text" id="studentId" placeholder="Student ID" class="w-full px-4 py-2 border rounded" required>
+<input type="text" id="name" placeholder="Full Name" class="w-full px-4 py-2 border rounded" required>
+<input type="email" id="email" placeholder="Email" class="w-full px-4 py-2 border rounded" required>
+<input type="password" id="password" placeholder="Password" class="w-full px-4 py-2 border rounded" required>
+<input type="text" id="branch" placeholder="Branch" class="w-full px-4 py-2 border rounded" required>
+<input type="text" id="section" placeholder="Section" class="w-full px-4 py-2 border rounded" required>
+<input type="number" id="semester" placeholder="Semester" class="w-full px-4 py-2 border rounded" required>
+<input type="text" id="rollNo" placeholder="Roll No" class="w-full px-4 py-2 border rounded" required>
+<button class="bg-blue-600 text-white w-full py-2 rounded hover:bg-blue-700">Register</button>
+</form>
+<p class="text-center mt-4 text-sm">Already have an account? <a href="login.html" class="text-blue-600">Login</a></p>
+</div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const res = await fetch('http://localhost:5000/api/auth/register/student',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      studentId:document.getElementById('studentId').value,
+      name:document.getElementById('name').value,
+      email:document.getElementById('email').value,
+      password:document.getElementById('password').value,
+      branch:document.getElementById('branch').value,
+      section:document.getElementById('section').value,
+      semester:document.getElementById('semester').value,
+      rollNo:document.getElementById('rollNo').value
+    })
+  });
+  const data = await res.json();
+  alert(data.message);
+  if(res.ok) window.location.href = 'login.html';
+});
+</script>
+</body>
+</html>

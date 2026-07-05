@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Login - Attendance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+  <div class="bg-white p-8 rounded shadow w-96">
+    <h2 class="text-2xl font-semibold mb-4">Login</h2>
+    <form id="loginForm" class="space-y-3">
+      <input id="email" type="email" placeholder="Email" class="w-full border p-2 rounded" required>
+      <input id="password" type="password" placeholder="Password" class="w-full border p-2 rounded" required>
+      <button class="w-full bg-blue-600 text-white p-2 rounded" type="submit">Login</button>
+    </form>
+    <p id="err" class="text-red-500 mt-3"></p>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const res = await fetch("/api/auth/login", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (data.success) {
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("role", data.role);
+        if (data.role === "admin") window.location.href = "/admin.html";
+        else window.location.href = "/student.html";
+      } else {
+        document.getElementById("err").textContent = data.error || "Login failed";
+      }
+    });
+  </script>
+</body>
+</html>

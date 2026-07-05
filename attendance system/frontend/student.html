@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <h1 class="text-3xl font-bold mb-6">🎓 My Attendance</h1>
+  <table class="table-auto w-full bg-white shadow rounded">
+    <thead class="bg-green-600 text-white">
+      <tr>
+        <th class="px-4 py-2">UID</th>
+        <th class="px-4 py-2">Name</th>
+        <th class="px-4 py-2">Time</th>
+      </tr>
+    </thead>
+    <tbody id="attendanceTable"></tbody>
+  </table>
+
+  <script>
+    async function loadData() {
+      let token = localStorage.getItem("token");
+      let res = await fetch("/api/student/attendance", {
+        headers: { "Authorization": "Bearer " + token }
+      });
+      let data = await res.json();
+      let table = document.getElementById("attendanceTable");
+      table.innerHTML = "";
+      data.forEach(r => {
+        table.innerHTML += `
+          <tr class="border-b">
+            <td class="px-4 py-2">${r.uid}</td>
+            <td class="px-4 py-2">${r.name}</td>
+            <td class="px-4 py-2">${new Date(r.time).toLocaleString()}</td>
+          </tr>`;
+      });
+    }
+    setInterval(loadData, 3000);
+    loadData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+.logo img {
+    width: 143px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    font-family: "Segoe UI";
+    align-items: center;
+
+}
+
+.right ul {
+    display: flex;
+    gap: 34px;
+}
+
+.right ul li {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.right ul li span {
+    padding: 0 5px;
+}
+
+.first {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 70px;
+    gap: 63px;
+    font-family: sans-serif;
+}
+
+.first span {
+    font-size: 40px;
+}
+
+.first p {
+    font-size: 27px;
+    width: 54vw;
+    text-align: center;
+}
+
+.first span img {
+    width: 82px;
+    margin: 0 23px;
+}
+
+.first button {
+    background-color: #00b6d1;
+    padding: 14px 16px;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 14px;
+}
+
+.flex {
+    display: flex;
+}
+    .second { 
+        max-width: 50vw;
+        margin: auto; 
+    }
+    
+
+.second :first-child {
+    font-size: x-large;
+}
+
+.small {
+    font-size: large;
+    padding: 5px 0 5px 5px;
+}
+.btn  {
+    background-color: #00b6d1;
+    padding: 14px 16px;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 14px;
+}
+.green{
+    background-color: green;
+}
+
+.item{
+    padding: 23px;
+    background-color: #eeeded;
+    border-radius: 12px;
+    font-size: 20px;
+}
+.item-lang{
+ font-weight: 700;
+ text-align: center;
+ padding-bottom: 38px;
+}
+.grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 23px;
+}
+.download img{
+    padding: 0px 12px;
+}
+
+.download{
+    display: flex;
+    font-family: sans-serif;
+    gap: 10px;
+    align-items: center;
+}
+
+
+@media screen and (max-width: 1145px) {
+    .grid{ 
+        grid-template-columns: 1fr; 
+    }
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<form action="/" method="GET" class="mb-6 flex space-x-4">
+    <input type="text" name="q" placeholder="Search products" class="border p-2 w-1/2" />
+    <select name="cat" class="border p-2">
+        <option value="">All Categories</option>
+        <option value="Skincare">Skincare</option>
+        <option value="Makeup">Makeup</option>
+        <option value="Haircare">Haircare</option>
+    </select>
+    <button type="submit" class="bg-pink-500 text-white px-4 py-2 rounded">Search</button>
+</form>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <% products.forEach(product => { %>
+        <div class="border p-4 rounded shadow">
+            <img src="<%= product.image %>" alt="<%= product.name %>" class="h-48 w-full object-cover mb-4">
+            <h2 class="text-xl font-semibold mb-2"><%= product.name %></h2>
+            <p class="mb-2 text-gray-600">₹<%= product.price %></p>
+            <a href="/product/<%= product._id %>" class="bg-pink-500 text-white py-2 px-4 rounded">View</a>
+        </div>
+    <% }) %>
+</div>

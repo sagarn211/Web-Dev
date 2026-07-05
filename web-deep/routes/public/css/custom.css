@@ -1,0 +1,32 @@
+/* Example of custom overrides and additional styles */
+body {
+  @apply bg-gray-50 text-gray-800 font-sans;
+}
+
+.navbar {
+  @apply flex justify-between items-center bg-white p-4 shadow;
+}
+
+.nav-link {
+  @apply text-gray-700 hover:text-pink-500 px-3 py-2;
+}
+
+.product-card {
+  @apply bg-white rounded-lg shadow hover:shadow-lg p-4 transition;
+}
+
+.btn-primary {
+  @apply bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600;
+}
+
+.input-field {
+  @apply border border-gray-300 rounded px-3 py-2 w-full;
+}
+
+.cart-item {
+  @apply flex justify-between items-center mb-4;
+}
+
+.footer {
+  @apply bg-gray-800 text-white text-center p-4 mt-8;
+}

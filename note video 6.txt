@@ -1,0 +1,5 @@
+video 6 
+SEO- Search Engine Optimization 
+CLS -cumulative layout shift
+LCP-Largest  Content full  paint 
+FLD - First input delay 

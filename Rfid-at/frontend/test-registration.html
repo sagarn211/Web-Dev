@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+  <div class="max-w-2xl mx-auto bg-white p-8 rounded shadow-lg">
+    <h1 class="text-3xl font-bold mb-6">Registration Test</h1>
+
+    <div class="bg-blue-50 border border-blue-200 p-4 rounded mb-6">
+      <h2 class="font-bold text-blue-900 mb-2">Server Status:</h2>
+      <p id="serverStatus" class="text-sm text-blue-700">Checking...</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-6">
+      <!-- Student Registration Test -->
+      <div class="border border-gray-300 p-4 rounded">
+        <h3 class="font-bold text-lg mb-4">Test Student Registration</h3>
+        <button id="testStudent" class="w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 mb-2">
+          Register Test Student
+        </button>
+        <div id="studentResult" class="mt-3 p-3 rounded bg-gray-50 text-sm font-mono max-h-40 overflow-auto hidden">
+        </div>
+      </div>
+
+      <!-- Teacher Registration Test -->
+      <div class="border border-gray-300 p-4 rounded">
+        <h3 class="font-bold text-lg mb-4">Test Teacher Registration</h3>
+        <button id="testTeacher" class="w-full bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 mb-2">
+          Register Test Teacher
+        </button>
+        <div id="teacherResult" class="mt-3 p-3 rounded bg-gray-50 text-sm font-mono max-h-40 overflow-auto hidden">
+        </div>
+      </div>
+
+      <!-- Duplicate Email Test -->
+      <div class="border border-gray-300 p-4 rounded">
+        <h3 class="font-bold text-lg mb-4">Test Duplicate Email (should fail)</h3>
+        <button id="testDuplicate" class="w-full bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 mb-2">
+          Try Duplicate Email
+        </button>
+        <div id="duplicateResult" class="mt-3 p-3 rounded bg-gray-50 text-sm font-mono max-h-40 overflow-auto hidden">
+        </div>
+      </div>
+
+      <!-- Login Test -->
+      <div class="border border-gray-300 p-4 rounded">
+        <h3 class="font-bold text-lg mb-4">Test Login</h3>
+        <button id="testLogin" class="w-full bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 mb-2">
+          Test Student Login
+        </button>
+        <div id="loginResult" class="mt-3 p-3 rounded bg-gray-50 text-sm font-mono max-h-40 overflow-auto hidden">
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 p-4 bg-gray-100 rounded text-xs text-gray-700">
+      <p><strong>Note:</strong> All requests go to <code>http://localhost:3000/api/auth/*</code></p>
+      <p>Make sure the server is running: <code>npm start</code></p>
+    </div>
+  </div>
+
+  <script>
+    const SERVER_URL = 'http://localhost:3000';
+    const API_URL = `${SERVER_URL}/api/auth`;
+
+    // Check server status
+    async function checkServer() {
+      try {
+        const res = await fetch(`${SERVER_URL}`, { method: 'HEAD' });
+        document.getElementById('serverStatus').innerHTML = '✅ <strong>Server is RUNNING</strong> at ' + SERVER_URL;
+        document.getElementById('serverStatus').className = 'text-sm text-green-700';
+        return true;
+      } catch (e) {
+        document.getElementById('serverStatus').innerHTML = '❌ <strong>Server is DOWN</strong> or unreachable at ' + SERVER_URL + '<br><small>Make sure to run: npm start</small>';
+        document.getElementById('serverStatus').className = 'text-sm text-red-700';
+        return false;
+      }
+    }
+
+    // Helper to show results
+    function showResult(elementId, data, isError = false) {
+      const el = document.getElementById(elementId);
+      el.classList.remove('hidden');
+      el.className = `mt-3 p-3 rounded text-sm font-mono max-h-40 overflow-auto ${isError ? 'bg-red-50 text-red-900' : 'bg-green-50 text-green-900'}`;
+      el.textContent = JSON.stringify(data, null, 2);
+    }
+
+    // Test Student Registration
+    document.getElementById('testStudent').addEventListener('click', async () => {
+      const result = document.getElementById('studentResult');
+      result.textContent = 'Loading...';
+      result.classList.remove('hidden');
+      try {
+        const res = await fetch(`${API_URL}/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            role: 'student',
+            studentId: 'TEST-STU-' + Date.now(),
+            name: 'Test Student ' + new Date().toLocaleTimeString(),
+            email: 'teststudent-' + Date.now() + '@example.com',
+            password: 'testpass123',
+            semester: '2',
+            branch: 'CSE',
+            section: 'B',
+            rollNo: '123'
+          })
+        });
+        const data = await res.json();
+        showResult('studentResult', { statusCode: res.status, response: data }, !data.success);
+      } catch (e) {
+        showResult('studentResult', { error: e.message }, true);
+      }
+    });
+
+    // Test Teacher Registration
+    document.getElementById('testTeacher').addEventListener('click', async () => {
+      const result = document.getElementById('teacherResult');
+      result.textContent = 'Loading...';
+      result.classList.remove('hidden');
+      try {
+        const res = await fetch(`${API_URL}/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            role: 'teacher',
+            name: 'Test Teacher ' + new Date().toLocaleTimeString(),
+            email: 'testteacher-' + Date.now() + '@example.com',
+            password: 'testpass123',
+            department: 'CSE',
+            subjects: ['Mathematics', 'Physics']
+          })
+        });
+        const data = await res.json();
+        showResult('teacherResult', { statusCode: res.status, response: data }, !data.success);
+      } catch (e) {
+        showResult('teacherResult', { error: e.message }, true);
+      }
+    });
+
+    // Test Duplicate Email
+    document.getElementById('testDuplicate').addEventListener('click', async () => {
+      const result = document.getElementById('duplicateResult');
+      result.textContent = 'Loading...';
+      result.classList.remove('hidden');
+      try {
+        const email = 'duplicate-test@example.com';
+        // First registration
+        await fetch(`${API_URL}/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            role: 'student',
+            studentId: 'STU-DUP-1',
+            name: 'First',
+            email: email,
+            semester: '1',
+            branch: 'CSE',
+            section: 'A',
+            rollNo: '1'
+          })
+        });
+        
+        // Try duplicate
+        const res = await fetch(`${API_URL}/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            role: 'student',
+            studentId: 'STU-DUP-2',
+            name: 'Second',
+            email: email,
+            semester: '1',
+            branch: 'CSE',
+            section: 'A',
+            rollNo: '2'
+          })
+        });
+        const data = await res.json();
+        showResult('duplicateResult', { statusCode: res.status, response: data }, !data.error);
+      } catch (e) {
+        showResult('duplicateResult', { error: e.message }, true);
+      }
+    });
+
+    // Test Login
+    document.getElementById('testLogin').addEventListener('click', async () => {
+      const result = document.getElementById('loginResult');
+      result.textContent = 'Loading...';
+      result.classList.remove('hidden');
+      try {
+        const res = await fetch(`${API_URL}/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: 'teststudent@example.com',
+            password: 'testpass123'
+          })
+        });
+        const data = await res.json();
+        showResult('loginResult', { statusCode: res.status, response: data }, !data.success);
+        if (data.success && data.token) {
+          localStorage.setItem('token', data.token);
+          alert('✅ Login successful! Token saved to localStorage');
+        }
+      } catch (e) {
+        showResult('loginResult', { error: e.message }, true);
+      }
+    });
+
+    // Check server on page load
+    checkServer();
+    setInterval(checkServer, 3000); // Check every 3 seconds
+  </script>
+</body>
+</html>

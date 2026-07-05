@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overall Attendance</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+
+<h1 class="text-2xl font-bold mb-6">Overall Attendance</h1>
+
+<div class="mb-4">
+  <label>Branch:</label>
+  <input type="text" id="branch" class="border px-2 py-1 rounded mr-2">
+  <label>Section:</label>
+  <input type="text" id="section" class="border px-2 py-1 rounded mr-2">
+  <button id="loadBtn" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Load</button>
+</div>
+
+<table class="table-auto w-full border-collapse border">
+<thead>
+<tr class="bg-gray-200">
+  <th class="border px-2 py-1">Student ID</th>
+  <th class="border px-2 py-1">Name</th>
+  <th class="border px-2 py-1">Subject</th>
+  <th class="border px-2 py-1">Attended</th>
+  <th class="border px-2 py-1">Total</th>
+  <th class="border px-2 py-1">%</th>
+</tr>
+</thead>
+<tbody id="attendanceTable"></tbody>
+</table>
+
+<script>
+async function loadAttendance() {
+  const branch = document.getElementById('branch').value.trim();
+  const section = document.getElementById('section').value.trim();
+
+  if(!branch || !section){
+    alert('Please enter both branch and section');
+    return;
+  }
+
+  try {
+    const res = await fetch(`http://localhost:5000/api/admin/attendance/overall?branch=${branch}&section=${section}`);
+    if(!res.ok) throw new Error('Failed to fetch attendance data');
+    const records = await res.json();
+
+    const tbody = document.getElementById('attendanceTable');
+    tbody.innerHTML = '';
+
+    records.forEach(r => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="border px-2 py-1">${r.studentId}</td>
+        <td class="border px-2 py-1">${r.name}</td>
+        <td class="border px-2 py-1">${r.subject}</td>
+        <td class="border px-2 py-1">${r.attended}</td>
+        <td class="border px-2 py-1">${r.totalLectures}</td>
+        <td class="border px-2 py-1">${r.percentage}%</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+// Event listener
+document.getElementById('loadBtn').addEventListener('click', loadAttendance);
+</script>
+</body>
+</html>

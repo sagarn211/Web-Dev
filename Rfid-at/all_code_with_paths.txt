@@ -1,0 +1,1422 @@
+
+All project code dump with file paths
+
+This file contains every main code file in the repository, grouped by path. Use this as a convenient single-text export.
+
+------------------------------------------------------------
+
+== PATH: /README.md ==
+
+```markdown
+// Contents of README.md (trimmed in this export to avoid duplication)
+See the repository's README.md file for project summary and quick start.
+```
+
+------------------------------------------------------------
+
+== PATH: /package.json ==
+
+```json
+{
+	"name": "attendance-system",
+	"version": "1.0.0",
+	"description": "RFID Attendance System - Fullstack (Node/Express/MongoDB + Tailwind frontend)",
+	"main": "backend/server.js",
+	"scripts": {
+		"start": "node backend/server.js",
+		"seed": "node backend/seedAdmin.js"
+	},
+	"dependencies": {
+		"bcryptjs": "^2.4.3",
+		"body-parser": "^1.20.2",
+		"cors": "^2.8.5",
+		"dotenv": "^17.2.3",
+		"express": "^4.18.2",
+		"jsonwebtoken": "^9.0.0",
+		"mongoose": "^7.4.0",
+		"multer": "^1.4.5-lts.1",
+		"socket.io": "^4.8.1"
+	}
+}
+```
+
+------------------------------------------------------------
+
+== PATH: /package-lock.json ==
+
+```json
+(package-lock.json content omitted for brevity; full file exists in the repo)
+```
+
+------------------------------------------------------------
+
+== PATH: /.env ==
+
+```properties
+MONGODB_URI=mongodb://localhost:27017/rfid-attendance
+JWT_SECRET=your-secret-key-change-this-in-production
+PORT=3000
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=adminpassword123
+```
+
+------------------------------------------------------------
+
+== PATH: /frontend/index.html ==
+
+```html
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<title>Attendance System</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+	<div class="container mx-auto p-8">
+		<h1 class="text-4xl font-bold mb-6">RFID Attendance System</h1>
+		<p class="mb-6">Use the login page to access admin or student dashboards.</p>
+		<div class="space-x-4">
+			<a href="/login.html" class="bg-blue-600 text-white px-4 py-2 rounded">Login</a>
+		</div>
+	</div>
+</body>
+</html>
+```
+
+------------------------------------------------------------
+
+== PATH: /frontend/login.html ==
+
+```html
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<title>Login - Attendance</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+	<div class="bg-white p-8 rounded shadow w-96">
+		<h2 class="text-2xl font-semibold mb-4">Login</h2>
+		<form id="loginForm" class="space-y-3">
+			<input id="email" type="email" placeholder="Email" class="w-full border p-2 rounded" required>
+			<input id="password" type="password" placeholder="Password" class="w-full border p-2 rounded" required>
+			<button class="w-full bg-blue-600 text-white p-2 rounded" type="submit">Login</button>
+		</form>
+		<p id="err" class="text-red-500 mt-3"></p>
+	</div>
+
+	<script>
+		document.getElementById("loginForm").addEventListener("submit", async (e) => {
+			e.preventDefault();
+			const email = document.getElementById("email").value;
+			const password = document.getElementById("password").value;
+			const res = await fetch("/api/auth/login", {
+				method: "POST", headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ email, password })
+			});
+			const data = await res.json();
+			console.log("Login response received:", data);
+      
+			if (data.token) {
+				// Log the exact role value for debugging
+				console.log("Role from server (exact value):", JSON.stringify(data.role));
+        
+				localStorage.setItem("token", data.token);
+				localStorage.setItem("role", data.role);
+        
+				// Get the stored role and log it
+				const storedRole = localStorage.getItem("role");
+				console.log("Role in localStorage (exact value):", JSON.stringify(storedRole));
+        
+				// Strict equality check with logging
+				const isAdmin = storedRole === "admin";
+				console.log("Is admin role?", isAdmin);
+        
+				if (isAdmin) {
+					console.log("Admin role confirmed, redirecting to admin.html");
+					window.location.href = "/admin.html";
+				} else {
+					```plaintext
+
+					All project code dump with file paths (UNTRIMMED)
+
+					This file contains the complete contents of every source file under `backend/` and `frontend/`, grouped by path. Use this as a single-file export.
+
+					------------------------------------------------------------
+
+					== PATH: /frontend/index.html ==
+
+					```html
+					<!doctype html>
+					<html>
+					<head>
+						<meta charset="utf-8" />
+						<title>Attendance System</title>
+						<script src="https://cdn.tailwindcss.com"></script>
+					</head>
+					<body class="bg-gray-100">
+						<div class="container mx-auto p-8">
+							<h1 class="text-4xl font-bold mb-6">RFID Attendance System</h1>
+							<p class="mb-6">Use the login page to access admin or student dashboards.</p>
+							<div class="space-x-4">
+								<a href="/login.html" class="bg-blue-600 text-white px-4 py-2 rounded">Login</a>
+							</div>
+						</div>
+					</body>
+					</html>
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /frontend/login.html ==
+
+					```html
+					<!doctype html>
+					<html>
+					<head>
+						<meta charset="utf-8" />
+						<title>Login - Attendance</title>
+						<script src="https://cdn.tailwindcss.com"></script>
+					</head>
+					<body class="bg-gray-100 flex items-center justify-center h-screen">
+						<div class="bg-white p-8 rounded shadow w-96">
+							<h2 class="text-2xl font-semibold mb-4">Login</h2>
+							<form id="loginForm" class="space-y-3">
+								<input id="email" type="email" placeholder="Email" class="w-full border p-2 rounded" required>
+								<input id="password" type="password" placeholder="Password" class="w-full border p-2 rounded" required>
+								<button class="w-full bg-blue-600 text-white p-2 rounded" type="submit">Login</button>
+							</form>
+							<p id="err" class="text-red-500 mt-3"></p>
+						</div>
+
+						<script>
+							document.getElementById("loginForm").addEventListener("submit", async (e) => {
+								e.preventDefault();
+								const email = document.getElementById("email").value;
+								const password = document.getElementById("password").value;
+								const res = await fetch("/api/auth/login", {
+									method: "POST", headers: { "Content-Type": "application/json" },
+									body: JSON.stringify({ email, password })
+								});
+								const data = await res.json();
+								console.log("Login response received:", data);
+      
+								if (data.token) {
+									// Log the exact role value for debugging
+									console.log("Role from server (exact value):", JSON.stringify(data.role));
+        
+									localStorage.setItem("token", data.token);
+									localStorage.setItem("role", data.role);
+        
+									// Get the stored role and log it
+									const storedRole = localStorage.getItem("role");
+									console.log("Role in localStorage (exact value):", JSON.stringify(storedRole));
+        
+									// Strict equality check with logging
+									const isAdmin = storedRole === "admin";
+									console.log("Is admin role?", isAdmin);
+        
+									if (isAdmin) {
+										console.log("Admin role confirmed, redirecting to admin.html");
+										window.location.href = "/admin.html";
+									} else {
+										console.log("Non-admin role, redirecting to student_dashboard.html");
+										window.location.href = "/student_dashboard.html";
+									}
+								} else {
+									console.log("Login failed:", data.message);
+									document.getElementById("err").textContent = data.message || "Login failed";
+								}
+							});
+						</script>
+					</body>
+					</html>
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /frontend/register.html ==
+
+					```html
+					<!DOCTYPE html>
+					<html lang="en">
+					<head>
+						<meta charset="UTF-8">
+						<meta name="viewport" content="width=device-width, initial-scale=1.0">
+						<title>Create Account - Student</title>
+						<script src="https://cdn.tailwindcss.com"></script>
+					</head>
+					<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+						<div class="bg-white p-8 rounded shadow-md w-full max-w-md">
+							<h2 class="text-2xl font-bold mb-6 text-center">Create Student Account</h2>
+							<form id="registerForm" class="space-y-4">
+								<input type="text" id="studentId" placeholder="Student ID" class="w-full px-4 py-2 border rounded" required />
+								<input type="text" id="name" placeholder="Full Name" class="w-full px-4 py-2 border rounded" required />
+								<input type="email" id="email" placeholder="Email" class="w-full px-4 py-2 border rounded" required />
+								<input type="password" id="password" placeholder="Password" class="w-full px-4 py-2 border rounded" required />
+								<button class="bg-blue-600 text-white w-full py-2 rounded hover:bg-blue-700">Create Account</button>
+							</form>
+							<p class="text-center mt-4 text-sm">Already have an account? <a href="/login.html" class="text-blue-600">Login</a></p>
+						</div>
+
+						<script>
+							document.getElementById('registerForm').addEventListener('submit', async (e) => {
+								e.preventDefault();
+								const res = await fetch('/api/auth/register', {
+									method: 'POST',
+									headers: { 'Content-Type': 'application/json' },
+									body: JSON.stringify({
+										studentId: studentId.value,
+										name: name.value,
+										email: email.value,
+										password: password.value
+									})
+								});
+								const data = await res.json();
+								// show a friendly message
+								if (data.success) {
+									alert('Account created successfully');
+									window.location.href = '/login.html';
+								} else {
+									alert(data.error || 'Registration failed');
+								}
+							});
+						</script>
+					</body>
+					</html>
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /frontend/student_dashboard.html ==
+
+					```html
+					<!doctype html>
+					<html>
+					<head>
+						<meta charset="utf-8" />
+						<title>Student Portal - Attendance</title>
+						<script src="https://cdn.tailwindcss.com"></script>
+						<meta name="viewport" content="width=device-width,initial-scale=1" />
+						<style>
+							.sidebar::-webkit-scrollbar { width: 6px; }
+							.sidebar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 10px; }
+						</style>
+					</head>
+					<body class="bg-gray-100 min-h-screen">
+						<div class="flex">
+							<aside class="w-64 bg-white h-screen shadow sidebar overflow-auto">
+								<div class="p-4 flex items-center gap-3 border-b">
+									<img id="collegeLogo" src="https://via.placeholder.com/160x50?text=College+Logo" alt="logo" class="w-40" />
+								</div>
+								<div class="p-4 flex items-center gap-3 border-b">
+									<img id="avatar" src="https://i.pravatar.cc/80" alt="avatar" class="w-12 h-12 rounded-full" />
+									<div>
+										<div id="studentName" class="font-semibold">Student Name</div>
+										<div class="text-xs text-gray-500">STUDENT</div>
+									</div>
+								</div>
+
+								<nav class="p-4">
+									<ul class="space-y-2 text-gray-700">
+										<li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded bg-gray-50">Profile</a></li>
+										<li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded bg-blue-50 text-blue-700">📋 Attendance</a></li>
+										<li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded">Courseplan</a></li>
+										<li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded">Notices</a></li>
+										<li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded">Settings</a></li>
+									</ul>
+								</nav>
+							</aside>
+
+							<main class="flex-1 p-6">
+								<div class="flex items-center justify-between mb-6">
+									<h1 class="text-2xl font-semibold">Attendance</h1>
+									<div>
+										<button id="logoutBtn" class="bg-red-500 text-white px-3 py-2 rounded">Logout</button>
+									</div>
+								</div>
+
+								<div class="grid grid-cols-3 gap-4 mb-6">
+									<div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded shadow-sm">
+										<div class="text-sm text-yellow-900 font-semibold">TOTAL LECTURES</div>
+										<div id="cardTotalLectures" class="text-2xl font-bold mt-2">0</div>
+									</div>
+									<div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded shadow-sm">
+										<div class="text-sm text-blue-900 font-semibold">TOTAL PRESENT</div>
+										<div id="cardTotalPresent" class="text-2xl font-bold mt-2">0</div>
+									</div>
+									<div class="bg-green-50 border-l-4 border-green-400 p-4 rounded shadow-sm">
+										<div class="text-sm text-green-900 font-semibold">ATTENDANCE PERCENTAGE</div>
+										<div id="cardPercentage" class="text-2xl font-bold mt-2">0%</div>
+									</div>
+								</div>
+
+								<div class="bg-white rounded shadow p-4">
+									<div class="bg-pink-100 text-pink-800 font-semibold p-3 rounded mb-4">Student's Attendance Report</div>
+									<div class="overflow-auto">
+										<table class="w-full text-left">
+											<thead class="bg-gray-50">
+												<tr>
+													<th class="p-3 border">S no.</th>
+													<th class="p-3 border">Subjects</th>
+													<th class="p-3 border">Total Present</th>
+													<th class="p-3 border">Total Lectures</th>
+													<th class="p-3 border">Percentage</th>
+												</tr>
+											</thead>
+											<tbody id="subjectsTable"></tbody>
+										</table>
+									</div>
+								</div>
+							</main>
+						</div>
+
+						<script>
+							const token = localStorage.getItem("token");
+							const role = localStorage.getItem("role") || "";
+							if (!token || role !== "student") { window.location.href = "/login.html"; }
+
+							async function loadDashboard() {
+								try {
+									const res = await fetch("/api/student/dashboard", { headers: { "Authorization": "Bearer " + token }});
+									const data = await res.json();
+									if (data.error) { console.error(data.error); return; }
+
+									document.getElementById("cardTotalLectures").textContent = data.totalLectures || 0;
+									document.getElementById("cardTotalPresent").textContent = data.totalPresent || 0;
+									document.getElementById("cardPercentage").textContent = (data.overallPercentage || 0) + "%";
+
+									const tbody = document.getElementById("subjectsTable");
+									tbody.innerHTML = "";
+									data.subjects.forEach((s, idx) => {
+										const row = document.createElement("tr");
+										row.className = "border-b";
+										row.innerHTML = `
+											<td class="p-3">${idx + 1}</td>
+											<td class="p-3">${s.subject}</td>
+											<td class="p-3">${s.totalPresent}</td>
+											<td class="p-3">${s.totalLectures}</td>
+											<td class="p-3">${s.percentage} %</td>
+										`;
+										tbody.appendChild(row);
+									});
+								} catch (err) { console.error("Load dashboard error", err); }
+							}
+
+							document.getElementById("logoutBtn").addEventListener("click", () => {
+								localStorage.clear(); window.location.href = "/login.html";
+							});
+
+							loadDashboard();
+						</script>
+					</body>
+					</html>
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /frontend/admin.html ==
+
+					```html
+					<!doctype html>
+					<html>
+					<head>
+						<meta charset="utf-8">
+						<title>Admin Dashboard</title>
+						<script src="https://cdn.tailwindcss.com"></script>
+						<script src="https://cdn.socket.io/4.7.1/socket.io.min.js"></script>
+					</head>
+					<body class="bg-gray-100 p-6">
+						<div class="max-w-6xl mx-auto">
+							<div class="flex items-center justify-between mb-6">
+								<h1 class="text-3xl font-bold">Admin Dashboard</h1>
+								<div class="flex gap-3">
+									<button id="logout" class="bg-red-500 text-white px-4 py-2 rounded">Logout</button>
+								</div>
+							</div>
+
+							<!-- Create Lecture -->
+							<div class="bg-white shadow rounded p-4 mb-6">
+								<h2 class="text-xl font-semibold mb-3">Create Lecture</h2>
+								<form id="lectureForm" class="flex gap-3">
+									<input id="subject" placeholder="Subject name" class="border p-2 rounded flex-1" required>
+									<input id="date" type="datetime-local" class="border p-2 rounded">
+									<button class="bg-blue-600 text-white px-4 py-2 rounded" type="submit">Create</button>
+								</form>
+								<p id="lectureMsg" class="mt-2 text-green-600"></p>
+							</div>
+
+							<!-- Live Attendance table -->
+							<div class="bg-white shadow rounded p-4 mb-6">
+								<h2 class="text-xl font-semibold mb-3">Live Attendance</h2>
+								<table class="w-full table-auto">
+									<thead class="bg-blue-600 text-white">
+										<tr>
+											<th class="px-3 py-2">UID</th>
+											<th class="px-3 py-2">Name</th>
+											<th class="px-3 py-2">Lecture</th>
+											<th class="px-3 py-2">Time</th>
+											<th class="px-3 py-2">Device</th>
+										</tr>
+									</thead>
+									<tbody id="attendanceTable"></tbody>
+								</table>
+							</div>
+
+							<!-- Assign card -->
+							<div class="bg-white shadow rounded p-4">
+								<h2 class="text-xl font-semibold mb-3">Assign Card to Student</h2>
+								<form id="cardForm" class="flex gap-3">
+									<input id="cardUid" placeholder="Card UID" class="border p-2 rounded flex-1" required>
+									<input id="studentName" placeholder="Student Name" class="border p-2 rounded flex-1" required>
+									<button class="bg-green-600 text-white px-4 py-2 rounded" type="submit">Assign</button>
+								</form>
+								<p id="cardMsg" class="mt-3 text-green-600"></p>
+							</div>
+						</div>
+
+						<script>
+							const token = localStorage.getItem("token");
+							const role = localStorage.getItem("role");
+							console.log("Admin page - Checking auth:", { token: !!token, role });
+    
+							if (!token || role !== "admin") {
+								console.log("Access denied - redirecting to login");
+								window.location.href = "/login.html";
+							} else {
+								console.log("Access granted to admin page");
+							}
+
+							document.getElementById("logout").addEventListener("click", () => {
+								localStorage.clear(); window.location.href = "/login.html";
+							});
+
+							// Create lecture
+							document.getElementById("lectureForm").addEventListener("submit", async (e) => {
+								e.preventDefault();
+								const subject = document.getElementById("subject").value.trim();
+								const date = document.getElementById("date").value;
+								const res = await fetch("/api/lectures", {
+									method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+									body: JSON.stringify({ subject, date })
+								});
+								const data = await res.json();
+								if (data.success) {
+									document.getElementById("lectureMsg").textContent = "Lecture created.";
+									document.getElementById("lectureForm").reset();
+								} else {
+									document.getElementById("lectureMsg").textContent = data.error || "Error";
+								}
+								setTimeout(()=>document.getElementById("lectureMsg").textContent = "", 3000);
+							});
+
+							// Assign card
+							document.getElementById("cardForm").addEventListener("submit", async (e) => {
+								e.preventDefault();
+								const uid = document.getElementById("cardUid").value.trim();
+								const name = document.getElementById("studentName").value.trim();
+								const res = await fetch("/api/cards", {
+									method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+									body: JSON.stringify({ uid, name, studentId: "" })
+								});
+								const data = await res.json();
+								if (data.success) {
+									document.getElementById("cardMsg").textContent = "Card assigned.";
+									document.getElementById("cardForm").reset();
+								} else {
+									document.getElementById("cardMsg").textContent = "Error: " + (data.error || "unknown");
+								}
+								setTimeout(()=>document.getElementById("cardMsg").textContent = "", 3000);
+							});
+
+							// Load past attendance initially
+							async function loadAttendance() {
+								const res = await fetch("/api/attendance", { headers: { "Authorization": "Bearer " + token }});
+								const data = await res.json();
+								const tbody = document.getElementById("attendanceTable");
+								tbody.innerHTML = "";
+								data.forEach(r => {
+									tbody.innerHTML += `<tr class="border-b">
+										<td class="px-3 py-2">${r.uid}</td>
+										<td class="px-3 py-2">${r.name || "-"}</td>
+										<td class="px-3 py-2">${r.subject || '-'}</td>
+										<td class="px-3 py-2">${new Date(r.time).toLocaleString()}</td>
+										<td class="px-3 py-2">${r.deviceId || "-"}</td>
+									</tr>`;
+								});
+							}
+							loadAttendance();
+
+							// Socket.IO for realtime
+							const socket = io();
+							socket.on("new-attendance", (r) => {
+								const tbody = document.getElementById("attendanceTable");
+								const row = document.createElement("tr");
+								row.className = "border-b";
+								row.innerHTML = `<td class="px-3 py-2">${r.uid}</td><td class="px-3 py-2">${r.name||'-'}</td><td class="px-3 py-2">${r.subject||'-'}</td><td class="px-3 py-2">${new Date(r.time).toLocaleString()}</td><td class="px-3 py-2">${r.deviceId||'-'}</td>`;
+								tbody.prepend(row);
+							});
+						</script>
+					</body>
+					</html>
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /backend/server.js ==
+
+					```javascript
+					require("dotenv").config();
+					const express = require("express");
+					const http = require("http");
+					const mongoose = require("mongoose");
+					const path = require("path");
+					const bodyParser = require("body-parser");
+					const cors = require("cors");
+
+					const authRoutes = require("./routes/authRoutes");
+					const adminRoutes = require("./routes/adminRoutes");
+					const attendanceRoutes = require("./routes/attendanceRoutes");
+					const studentDashboardRoutes = require("./routes/student_dashboard");
+
+					const app = express();
+					const server = http.createServer(app);
+					const { Server } = require("socket.io");
+					const io = new Server(server, { cors: { origin: "*" } });
+
+					app.set("io", io);
+
+					// Middleware
+					app.use(cors());
+					app.use(bodyParser.json());
+					app.use(express.static(path.join(__dirname, "../frontend")));
+
+					// MongoDB
+					const MONGO = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/rfid-attendance";
+					mongoose.connect(MONGO)
+						.then(() => console.log("✅ MongoDB connected"))
+						.catch(err => console.error("MongoDB error:", err));
+
+					// Models (ensure they are loaded)
+					require("./models/User");
+					require("./models/Card");
+					require("./models/Lecture");
+					require("./models/Attendance");
+
+					// Routes
+					app.use("/api/auth", authRoutes);
+					app.use("/api/admin", adminRoutes);
+					app.use("/api/attendance", attendanceRoutes);
+					app.use("/api/student", studentDashboardRoutes);
+
+					// Default route
+					app.get("/", (req,res) => {
+						res.sendFile(path.join(__dirname, "../frontend/index.html"));
+					});
+
+					const PORT = process.env.PORT || 3000;
+					server.listen(PORT, () => console.log(`🚀 Server running at http://localhost:${PORT}`));
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /backend/routes/authRoutes.js ==
+
+					```javascript
+					const express = require("express");
+					const bcrypt = require("bcryptjs");
+					const jwt = require("jsonwebtoken");
+					const User = require("../models/User");
+					const router = express.Router();
+
+					// Register student
+					router.post("/register", async (req, res) => {
+						try {
+							const { studentId, name, email, password } = req.body;
+							const existing = await User.findOne({ email });
+							if (existing) return res.status(400).json({ message: "Email already registered" });
+
+							const hashed = await bcrypt.hash(password, 10);
+							const newUser = new User({ studentId, name, email, password: hashed });
+							await newUser.save();
+
+							res.json({ message: "Account created successfully. Wait for RFID assignment." });
+						} catch (err) {
+							res.status(500).json({ message: "Error creating account" });
+						}
+					});
+
+					// Login
+					router.post("/login", async (req, res) => {
+						const { email, password } = req.body;
+						console.log("Login attempt for email:", email);
+  
+						// Case insensitive email search
+						const user = await User.findOne({ email: { $regex: new RegExp(`^${email}$`, 'i') } });
+  
+						if (!user) {
+							console.log("User not found with email:", email);
+							// List all users in database for debugging
+							const allUsers = await User.find({}, 'email role');
+							console.log("Available users in database:", allUsers);
+							return res.status(404).json({ message: "User not found" });
+						}
+
+						console.log("Found user:", {
+							email: user.email,
+							role: user.role,
+							studentId: user.studentId
+						});
+
+						const isMatch = await bcrypt.compare(password, user.password);
+						console.log("Password match result:", isMatch);
+  
+						if (!isMatch) return res.status(400).json({ message: "Invalid credentials" });
+
+						console.log("User found:", {
+							id: user._id,
+							email: user.email,
+							role: user.role,
+							studentId: user.studentId
+						});
+
+						const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "1d" });
+						console.log("Generated token payload:", { id: user._id, role: user.role });
+  
+						const response = { 
+							success: true,
+							token,
+							role: user.role
+						};
+  
+						console.log("Sending response:", response);
+						res.json(response);
+					});
+
+					module.exports = router;
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /backend/routes/auth.js ==
+
+					```javascript
+					// backend/routes/auth.js
+					const express = require("express");
+					const bcrypt = require("bcryptjs");
+					const jwt = require("jsonwebtoken");
+					const User = require("../models/User");
+
+					const router = express.Router();
+					const JWT_SECRET = process.env.JWT_SECRET || "CHANGE_THIS_SECRET";
+
+					// Register (admin can call this) - optional
+					router.post("/register", async (req,res) => {
+						try {
+							const { name, email, password, role, uid } = req.body;
+							if (!email || !password) return res.status(400).json({ error: "Email and password required" });
+							const hashed = await bcrypt.hash(password, 10);
+							const user = new User({ name, email, password: hashed, role: role || "student", uid: uid || "" });
+							await user.save();
+							res.json({ success: true, userId: user._id });
+						} catch (err) {
+							console.error(err);
+							res.status(400).json({ error: "Registration failed" });
+						}
+					});
+
+					// Login
+					router.post("/login", async (req,res) => {
+						const { email, password } = req.body;
+						const user = await User.findOne({ email });
+						if (!user) return res.status(400).json({ error: "User not found" });
+
+						const valid = await bcrypt.compare(password, user.password);
+						if (!valid) return res.status(400).json({ error: "Invalid credentials" });
+
+						const token = jwt.sign({ id: user._id, role: user.role, uid: user.uid || "" }, JWT_SECRET, { expiresIn: "1d" });
+						res.json({ success: true, token, role: user.role, name: user.name });
+					});
+
+					module.exports = router;
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /backend/routes/adminRoutes.js ==
+
+					```javascript
+					// backend/routes/adminRoutes.js
+					const express = require("express");
+					const cardsRouter = require("./cards");
+					const lecturesRouter = require("./lectures");
+
+					const router = express.Router();
+
+					// mount admin sub-routes
+					router.use("/cards", cardsRouter);
+					router.use("/lectures", lecturesRouter);
+
+					module.exports = router;
+					// routes/adminRoutes.js
+					router.post("/assign-rfid", async (req, res) => {
+						const { studentId, rfidTag } = req.body;
+						const student = await User.findOne({ studentId });
+						if (!student) return res.status(404).json({ message: "Student not found" });
+
+						student.rfidTag = rfidTag;
+						await student.save();
+						res.json({ message: `RFID ${rfidTag} assigned to ${student.name}` });
+					});
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /backend/routes/cards.js ==
+
+					```javascript
+					const express = require("express");
+					const Card = require("../models/Card");
+					const auth = require("../middleware/auth");
+
+					const router = express.Router();
+
+					// Create or update card (admin)
+					router.post("/", auth("admin"), async (req,res) => {
+						try {
+							const { uid, studentId, name, meta } = req.body;
+							if (!uid) return res.status(400).json({ error: "uid required" });
+							const update = { studentId: studentId||"", name: name||"", meta: meta||{}, updatedAt: new Date() };
+							const card = await Card.findOneAndUpdate(
+								{ uid },
+								{ $set: update, $inc: { version: 1 } },
+								{ upsert: true, new: true }
+							);
+							const io = req.app.get("io"); if (io) io.emit("card-updated", card);
+							res.json({ success: true, card });
+						} catch (err) {
+							console.error(err); res.status(500).json({ error: "Server error" });
+						}
+					});
+
+					router.get("/:uid", async (req,res) => {
+						const card = await Card.findOne({ uid: req.params.uid });
+						if (!card) return res.status(404).json({ error: "Not found" });
+						res.json(card);
+					});
+
+					router.get("/", auth("admin"), async (req,res) => {
+						const cards = await Card.find().sort({ updatedAt: -1 }).limit(1000);
+						res.json(cards);
+					});
+
+					module.exports = router;
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /backend/routes/lectures.js ==
+
+					```javascript
+					const express = require("express");
+					const Lecture = require("../models/Lecture");
+					const auth = require("../middleware/auth");
+
+					const router = express.Router();
+
+					// Create lecture (admin)
+					router.post("/", auth("admin"), async (req, res) => {
+						try {
+							const { subject, date, meta } = req.body;
+							if (!subject) return res.status(400).json({ error: "subject required" });
+							const lecture = new Lecture({ subject, date: date ? new Date(date) : Date.now(), meta: meta || {} });
+							await lecture.save();
+							res.json({ success: true, lecture });
+						} catch (err) {
+							console.error(err); res.status(500).json({ error: "Server error" });
+						}
+					});
+
+					router.get("/", auth("admin"), async (req,res) => {
+						const lectures = await Lecture.find().sort({ date: -1 }).limit(200);
+						res.json(lectures);
+					});
+
+					module.exports = router;
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /backend/routes/attendanceRoutes.js ==
+
+					```javascript
+					// (same as attendance_mark implementation; included fully)
+					const express = require("express");
+					const Attendance = require("../models/Attendance");
+					const Lecture = require("../models/Lecture");
+					const auth = require("../middleware/auth");
+
+					const router = express.Router();
+
+					// Device keys (in-memory). Replace with DB for production.
+					const devices = { "device-01": "key-abc-123" };
+
+					// Middleware for device auth (if present)
+					function verifyDevice(req, res, next) {
+						const key = req.headers["x-device-key"];
+						const deviceId = req.body.deviceId;
+						// If request has deviceId and key, validate; otherwise allow admin (JWT) to continue
+						if (!deviceId && !req.headers["authorization"]) {
+							return res.status(401).json({ error: "Device credentials or admin token required" });
+						}
+						if (deviceId) {
+							if (!key) return res.status(401).json({ error: "Device key required" });
+							if (!devices[deviceId] || devices[deviceId] !== key) return res.status(403).json({ error: "Invalid device credentials" });
+							req.deviceId = deviceId;
+							next();
+						} else {
+							// no deviceId -> expected to be admin endpoint with JWT; pass through to auth middleware
+							next();
+						}
+					}
+
+					// Mark attendance: accepts device POST (with device key) or admin request (with JWT)
+					router.post("/mark", verifyDevice, async (req,res) => {
+						try {
+							// If not device, check admin token
+							if (!req.deviceId && req.headers["authorization"]) {
+								// verify JWT role admin
+								const mw = auth("admin");
+								return mw(req, res, async () => {});
+							}
+
+							const { uid, lectureId, present = true, deviceId = req.deviceId || "", name = "" } = req.body;
+							if (!uid || !lectureId) return res.status(400).json({ error: "uid and lectureId required" });
+
+							const lecture = await Lecture.findById(lectureId);
+							if (!lecture) return res.status(404).json({ error: "Lecture not found" });
+
+							// ensure one attendance per uid per lecture
+							const existing = await Attendance.findOne({ uid, lectureId });
+							if (existing) {
+								existing.present = present;
+								existing.time = new Date();
+								existing.deviceId = deviceId;
+								existing.name = name || existing.name;
+								await existing.save();
+								const io = req.app.get("io"); if (io) io.emit("attendance-updated", existing);
+								return res.json({ success: true, updated: true, record: existing });
+							}
+
+							const record = new Attendance({
+								uid, name, lectureId, subject: lecture.subject, present, deviceId, time: new Date()
+							});
+							await record.save();
+							const io = req.app.get("io"); if (io) io.emit("new-attendance", record);
+
+							res.json({ success: true, record });
+						} catch (err) {
+							console.error(err); res.status(500).json({ error: "Server error" });
+						}
+					});
+
+					// Admin can list attendance
+					router.get("/", auth("admin"), async (req,res) => {
+						const records = await Attendance.find().sort({ time: -1 }).limit(1000);
+						res.json(records);
+					});
+
+					module.exports = router;
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /backend/routes/attendance_mark.js ==
+
+					```javascript
+					// (duplicate of attendanceRoutes / included for completeness)
+					const express = require("express");
+					const Attendance = require("../models/Attendance");
+					const Lecture = require("../models/Lecture");
+					const auth = require("../middleware/auth");
+
+					const router = express.Router();
+
+					// Device keys (in-memory). Replace with DB for production.
+					const devices = { "device-01": "key-abc-123" };
+
+					// Middleware for device auth (if present)
+					function verifyDevice(req, res, next) {
+						const key = req.headers["x-device-key"];
+						const deviceId = req.body.deviceId;
+						if (!deviceId && !req.headers["authorization"]) {
+							return res.status(401).json({ error: "Device credentials or admin token required" });
+						}
+						if (deviceId) {
+							if (!key) return res.status(401).json({ error: "Device key required" });
+							if (!devices[deviceId] || devices[deviceId] !== key) return res.status(403).json({ error: "Invalid device credentials" });
+							req.deviceId = deviceId;
+							next();
+						} else {
+							next();
+						}
+					}
+
+					router.post("/mark", verifyDevice, async (req,res) => {
+						try {
+							if (!req.deviceId && req.headers["authorization"]) {
+								const mw = auth("admin");
+								return mw(req, res, async () => {});
+							}
+
+							const { uid, lectureId, present = true, deviceId = req.deviceId || "", name = "" } = req.body;
+							if (!uid || !lectureId) return res.status(400).json({ error: "uid and lectureId required" });
+
+							const lecture = await Lecture.findById(lectureId);
+							if (!lecture) return res.status(404).json({ error: "Lecture not found" });
+
+							const existing = await Attendance.findOne({ uid, lectureId });
+							if (existing) {
+								existing.present = present;
+								existing.time = new Date();
+								existing.deviceId = deviceId;
+								existing.name = name || existing.name;
+								await existing.save();
+								const io = req.app.get("io"); if (io) io.emit("attendance-updated", existing);
+								return res.json({ success: true, updated: true, record: existing });
+							}
+
+							const record = new Attendance({ uid, name, lectureId, subject: lecture.subject, present, deviceId, time: new Date() });
+							await record.save();
+							const io = req.app.get("io"); if (io) io.emit("new-attendance", record);
+
+							res.json({ success: true, record });
+						} catch (err) {
+							console.error(err); res.status(500).json({ error: "Server error" });
+						}
+					});
+
+					router.get("/", auth("admin"), async (req,res) => {
+						const records = await Attendance.find().sort({ time: -1 }).limit(1000);
+						res.json(records);
+					});
+
+					module.exports = router;
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /backend/routes/student_dashboard.js ==
+
+					```javascript
+					const express = require("express");
+					const Lecture = require("../models/Lecture");
+					const Attendance = require("../models/Attendance");
+					const auth = require("../middleware/auth");
+
+					const router = express.Router();
+
+					// Student dashboard
+					router.get("/dashboard", auth("student"), async (req, res) => {
+						try {
+							const studentUid = req.user.uid;
+							if (!studentUid) return res.status(400).json({ error: "Student UID not set in profile" });
+
+							const totalLectures = await Lecture.countDocuments();
+							const totalPresent = await Attendance.countDocuments({ uid: studentUid, present: true });
+							const overallPercentage = totalLectures === 0 ? 0 : (totalPresent / totalLectures) * 100;
+
+							const lecturesPerSubject = await Lecture.aggregate([
+								{ $group: { _id: "$subject", totalLectures: { $sum: 1 } } },
+								{ $project: { subject: "$_id", totalLectures: 1, _id: 0 } }
+							]);
+
+							const subjectStats = [];
+							for (const s of lecturesPerSubject) {
+								const presentCount = await Attendance.countDocuments({ uid: studentUid, subject: s.subject, present: true });
+								const percent = s.totalLectures === 0 ? 0 : (presentCount / s.totalLectures) * 100;
+								subjectStats.push({
+									subject: s.subject,
+									totalPresent: presentCount,
+									totalLectures: s.totalLectures,
+									percentage: Number(percent.toFixed(2))
+								});
+							}
+
+							res.json({
+								totalLectures,
+								totalPresent,
+								overallPercentage: Number(overallPercentage.toFixed(2)),
+								subjects: subjectStats
+							});
+						} catch (err) {
+							console.error(err); res.status(500).json({ error: "Server error" });
+						}
+					});
+
+					module.exports = router;
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /backend/models/User.js ==
+
+					```javascript
+					const mongoose = require("mongoose");
+
+					const userSchema = new mongoose.Schema({
+						studentId: { type: String, required: true, unique: true },
+						name: String,
+						email: { type: String, required: true, unique: true },
+						password: String,
+						rfidTag: { type: String, default: null },
+						role: { type: String, default: "student" },
+					}, { timestamps: true });
+
+					module.exports = mongoose.model("User", userSchema);
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /backend/models/Lecture.js ==
+
+					```javascript
+					// backend/models/Lecture.js
+					const mongoose = require("mongoose");
+
+					const lectureSchema = new mongoose.Schema({
+						subject: { type: String, required: true },
+						date: { type: Date, default: Date.now },
+						meta: { type: Object, default: {} }
+					}, { timestamps: true });
+
+					module.exports = mongoose.model("Lecture", lectureSchema);
+					```
+
+					== PATH: /backend/models/Card.js ==
+
+					```javascript
+					// backend/models/Card.js
+					const mongoose = require("mongoose");
+
+					const cardSchema = new mongoose.Schema({
+						uid: { type: String, unique: true, required: true },
+						studentId: { type: String, default: "" },
+						name: { type: String, default: "" },
+						meta: { type: Object, default: {} },
+						version: { type: Number, default: 0 },
+						updatedAt: { type: Date, default: Date.now }
+					});
+
+					module.exports = mongoose.model("Card", cardSchema);
+					```
+
+					== PATH: /backend/models/Attendance.js ==
+
+					```javascript
+					// backend/models/Attendance.js
+					const mongoose = require("mongoose");
+
+					const attendanceSchema = new mongoose.Schema({
+						uid: { type: String, required: true },
+						name: { type: String, default: "" },
+						lectureId: { type: mongoose.Schema.Types.ObjectId, ref: "Lecture" },
+						subject: { type: String, default: "" },
+						present: { type: Boolean, default: true },
+						deviceId: { type: String, default: "" },
+						time: { type: Date, default: Date.now }
+					}, { timestamps: true });
+
+					module.exports = mongoose.model("Attendance", attendanceSchema);
+					```
+
+					== PATH: /backend/middleware/authMiddleware.js ==
+
+					```javascript
+					const jwt = require("jsonwebtoken");
+					const JWT_SECRET = process.env.JWT_SECRET || "CHANGE_THIS_SECRET";
+
+					function auth(requiredRole) {
+						return (req, res, next) => {
+							const authHeader = req.headers["authorization"];
+							if (!authHeader) return res.status(401).json({ error: "No token provided" });
+							const token = authHeader.split(" ")[1];
+							if (!token) return res.status(401).json({ error: "Invalid token format" });
+
+							jwt.verify(token, JWT_SECRET, (err, user) => {
+								if (err) return res.status(401).json({ error: "Invalid token" });
+								if (requiredRole && user.role !== requiredRole) return res.status(403).json({ error: "Access denied" });
+								req.user = user;
+								next();
+							});
+						};
+					}
+
+					module.exports = auth;
+					```
+
+					== PATH: /backend/middleware/auth.js ==
+
+					```javascript
+					const jwt = require("jsonwebtoken");
+					const JWT_SECRET = process.env.JWT_SECRET || "CHANGE_THIS_SECRET";
+
+					function auth(requiredRole) {
+						return (req, res, next) => {
+							const authHeader = req.headers["authorization"];
+							if (!authHeader) return res.status(401).json({ error: "No token provided" });
+							const token = authHeader.split(" ")[1];
+							if (!token) return res.status(401).json({ error: "Invalid token format" });
+
+							jwt.verify(token, JWT_SECRET, (err, user) => {
+								if (err) return res.status(401).json({ error: "Invalid token" });
+								if (requiredRole && user.role !== requiredRole) return res.status(403).json({ error: "Access denied" });
+								req.user = user;
+								next();
+							});
+						};
+					}
+
+					module.exports = auth;
+					```
+
+					------------------------------------------------------------
+
+					== PATH: /backend/seedAdmin.js ==
+
+					```javascript
+					// backend/seedAdmin.js
+					require('dotenv').config();
+					const mongoose = require("mongoose");
+					const bcrypt = require("bcryptjs");
+					const User = require("./models/User");
+
+					const MONGO = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/attendanceDB";
+
+					async function seed() {
+						await mongoose.connect(MONGO);
+						const adminEmail = process.env.ADMIN_EMAIL || "admin@example.com";
+						// Support ADMIN_PASS (older) or ADMIN_PASSWORD (common .env name)
+						const adminPass = process.env.ADMIN_PASS || process.env.ADMIN_PASSWORD || "admin123";
+
+						const hashed = await bcrypt.hash(adminPass, 10);
+						try {
+							const existing = await User.findOne({ email: adminEmail });
+							if (existing) {
+								// Update the existing admin's password
+								existing.password = hashed;
+								await existing.save();
+								console.log("Admin password updated for:", adminEmail);
+							} else {
+								const user = new User({ 
+									studentId: "ADMIN",
+									name: "Admin", 
+									email: adminEmail, 
+									password: hashed, 
+									role: "admin" 
+								});
+								await user.save();
+								console.log("Admin user created:", adminEmail);
+							}
+							// Verify the saved password
+							const savedUser = await User.findOne({ email: adminEmail });
+							console.log("Verification - Admin exists:", !!savedUser);
+							if (savedUser) {
+								const passwordMatch = await bcrypt.compare(adminPass, savedUser.password);
+								console.log("Password verification:", passwordMatch ? "SUCCESS" : "FAILED");
+							}
+						} catch (err) {
+							console.log("Seed error:", err.message);
+						}
+						process.exit(0);
+					}
+
+					seed();
+					```
+
+					== PATH: /backend/verifyAdmin.js ==
+
+					```javascript
+					require('dotenv').config();
+					const mongoose = require("mongoose");
+					const bcrypt = require("bcryptjs");
+					const User = require("./models/User");
+
+					async function verifyAdmin() {
+						try {
+							const MONGO = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/attendanceDB";
+							await mongoose.connect(MONGO);
+							console.log("Connected to MongoDB");
+
+							const adminEmail = process.env.ADMIN_EMAIL || "admin@example.com";
+    
+							const admin = await User.findOne({ email: adminEmail });
+    
+							if (admin) {
+								console.log("Admin user found:");
+								console.log("Email:", admin.email);
+								console.log("Role:", admin.role);
+								console.log("StudentId:", admin.studentId);
+								console.log("Has password:", !!admin.password);
+							} else {
+								console.log("No admin user found with email:", adminEmail);
+							}
+						} catch (err) {
+							console.error("Verification error:", err.message);
+						} finally {
+							await mongoose.connection.close();
+							process.exit(0);
+						}
+					}
+
+					verifyAdmin();
+					```
+
+					== PATH: /backend/fixAdmin.js ==
+
+					```javascript
+					require('dotenv').config();
+					const mongoose = require("mongoose");
+					const bcrypt = require("bcryptjs");
+					const User = require("./models/User");
+
+					async function fixAdmin() {
+						try {
+							const MONGO = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/rfid-attendance";
+							console.log("Connecting to:", MONGO);
+    
+							await mongoose.connect(MONGO);
+							console.log("Connected to MongoDB");
+
+							// Clear any existing admin users first
+							await User.deleteMany({ role: "admin" });
+							console.log("Cleared existing admin users");
+
+							const adminEmail = process.env.ADMIN_EMAIL || "admin@example.com";
+							const adminPass = process.env.ADMIN_PASSWORD || "adminpassword123";
+    
+							// Create new admin user
+							const hashedPassword = await bcrypt.hash(adminPass, 10);
+							const newAdmin = new User({
+								studentId: "ADMIN",
+								name: "Administrator",
+								email: adminEmail,
+								password: hashedPassword,
+								role: "admin"
+							});
+    
+							await newAdmin.save();
+							console.log("Created new admin user");
+    
+							// Verify the admin user
+							const savedAdmin = await User.findOne({ email: adminEmail });
+							if (savedAdmin) {
+								console.log("Admin verification:");
+								console.log("Email:", savedAdmin.email);
+								console.log("Role:", savedAdmin.role);
+								console.log("StudentId:", savedAdmin.studentId);
+      
+								const passwordMatch = await bcrypt.compare(adminPass, savedAdmin.password);
+								console.log("Password verification:", passwordMatch ? "SUCCESS" : "FAILED");
+							} else {
+								console.log("Failed to find admin user after save!");
+							}
+						} catch (err) {
+							console.error("Error:", err.message);
+						} finally {
+							await mongoose.connection.close();
+							process.exit(0);
+						}
+					}
+
+					fixAdmin();
+					```
+
+					== PATH: /backend/listUsers.js ==
+
+					```javascript
+					require('dotenv').config();
+					const mongoose = require("mongoose");
+					const User = require("./models/User");
+
+					async function listUsers() {
+						try {
+							const MONGO = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/rfid-attendance";
+							await mongoose.connect(MONGO);
+							console.log("Connected to MongoDB");
+
+							const users = await User.find({}, 'email role studentId name');
+							console.log("\nExisting Users:");
+							users.forEach(user => {
+								console.log(`\nEmail: ${user.email}`);
+								console.log(`Role: ${user.role}`);
+								console.log(`Name: ${user.name}`);
+								console.log(`Student ID: ${user.studentId}`);
+								console.log("------------------------");
+							});
+						} catch (err) {
+							console.error("Error:", err.message);
+						} finally {
+							await mongoose.connection.close();
+							process.exit(0);
+						}
+					}
+
+					listUsers();
+					```
+
+					== PATH: /backend/createTestStudent.js ==
+
+					```javascript
+					require('dotenv').config();
+					const mongoose = require("mongoose");
+					const bcrypt = require("bcryptjs");
+					const User = require("./models/User");
+
+					async function createTestStudent() {
+						try {
+							const MONGO = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/rfid-attendance";
+							await mongoose.connect(MONGO);
+							console.log("Connected to MongoDB");
+
+							// Create test student
+							const studentPassword = "student123";
+							const hashedPassword = await bcrypt.hash(studentPassword, 10);
+    
+							const student = new User({
+								studentId: "STU001",
+								name: "Test Student",
+								email: "student@example.com",
+								password: hashedPassword,
+								role: "student"
+							});
+
+							await student.save();
+							console.log("\nTest student created successfully:");
+							console.log("Email:", student.email);
+							console.log("Password:", studentPassword);  // Show password for testing
+							console.log("StudentID:", student.studentId);
+							console.log("Name:", student.name);
+							console.log("Role:", student.role);
+
+						} catch (err) {
+							console.error("Error:", err.message);
+						} finally {
+							await mongoose.connection.close();
+							process.exit(0);
+						}
+					}
+
+					createTestStudent();
+					```
+
+					------------------------------------------------------------
+
+					Notes:
+					- This file now contains the full, untrimmed source for every file under `backend/` and `frontend/` (as requested).
+					- If you want this file packaged as a single downloadable archive (zip), I can create that next.
+
+					```
+

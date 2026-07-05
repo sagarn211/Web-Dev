@@ -1,0 +1,166 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Register - Attendance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+</head>
+<body class="bg-gray-100 py-12">
+  <div class="max-w-xl mx-auto bg-white p-6 rounded shadow">
+    <h2 class="text-2xl font-bold mb-4">Create Account</h2>
+
+    <div class="mb-4">
+      <label class="inline-flex items-center">
+        <input id="isTeacher" type="checkbox" class="mr-2"> Register as Teacher
+      </label>
+    </div>
+
+    <form id="regForm" class="space-y-3">
+      <div id="studentFields">
+        <input id="studentId" name="studentId" placeholder="Student ID" class="w-full p-2 border rounded" />
+        <div class="grid grid-cols-3 gap-2 mt-2">
+          <input id="semester" name="semester" placeholder="Semester" class="p-2 border rounded" />
+          <input id="branch" name="branch" placeholder="Branch" class="p-2 border rounded" />
+          <input id="section" name="section" placeholder="Section" class="p-2 border rounded" />
+        </div>
+        <div class="grid grid-cols-2 gap-2 mt-2">
+          <input id="rollNo" name="rollNo" placeholder="Roll No." class="p-2 border rounded" />
+          <input id="emailStudent" name="emailStudent" type="email" placeholder="Email" class="p-2 border rounded" />
+        </div>
+      </div>
+
+      <div id="teacherFields" style="display:none;">
+        <input id="teacherName" name="teacherName" placeholder="Full Name" class="w-full p-2 border rounded" />
+        <input id="teacherEmail" name="teacherEmail" placeholder="Email" type="email" class="w-full p-2 border rounded" />
+        <input id="teacherPassword" name="teacherPassword" placeholder="Password" type="password" class="w-full p-2 border rounded" />
+        <input id="department" name="department" placeholder="Department / Branch" class="w-full p-2 border rounded" />
+        <div>
+          <label class="block text-sm mt-2 mb-1">Subjects (add and press Enter)</label>
+          <input id="subjectInput" name="subjectInput" placeholder="Type subject and press Enter" class="w-full p-2 border rounded" />
+          <div id="subjectList" class="flex flex-wrap gap-2 mt-2"></div>
+        </div>
+      </div>
+
+      <div id="studentCommon" style="display:block;">
+        <input id="name" name="name" placeholder="Full Name" class="w-full p-2 border rounded" />
+        <input id="password" name="password" type="password" placeholder="Password (optional for students)" class="w-full p-2 border rounded" />
+      </div>
+
+      <button class="bg-blue-600 text-white px-4 py-2 rounded" type="submit">Create Account</button>
+    </form>
+
+    <p class="mt-4 text-sm text-gray-600">Already have account? <a href="/login.html" class="text-blue-600">Login</a></p>
+  </div>
+
+  <script>
+    const isTeacherCb = document.getElementById('isTeacher');
+    const studentFields = document.getElementById('studentFields');
+    const teacherFields = document.getElementById('teacherFields');
+    const studentCommon = document.getElementById('studentCommon');
+
+    isTeacherCb.addEventListener('change', () => {
+      if (isTeacherCb.checked) {
+        studentFields.style.display = 'none';
+        teacherFields.style.display = 'block';
+        studentCommon.style.display = 'none';
+      } else {
+        studentFields.style.display = 'block';
+        teacherFields.style.display = 'none';
+        studentCommon.style.display = 'block';
+      }
+    });
+
+    // subjects list handling
+    const subjectInput = document.getElementById('subjectInput');
+    const subjectList = document.getElementById('subjectList');
+    let subjects = [];
+    subjectInput.addEventListener('keypress', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const v = subjectInput.value.trim();
+        if (!v) return;
+        subjects.push(v);
+        const chip = document.createElement('div');
+        chip.className = 'px-2 py-1 bg-gray-100 rounded';
+        chip.textContent = v;
+        subjectList.appendChild(chip);
+        subjectInput.value = '';
+      }
+    });
+
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        if (isTeacherCb.checked) {
+          // Validate teacher fields
+          const name = document.getElementById('teacherName').value.trim();
+          const email = document.getElementById('teacherEmail').value.trim();
+          const password = document.getElementById('teacherPassword').value;
+          if (!name || !email || !password) {
+            alert('❌ Please fill in all teacher fields (Name, Email, Password)');
+            return;
+          }
+          
+          // teacher registration
+          const body = {
+            role: 'teacher',
+            name: name,
+            email: email,
+            password: password,
+            department: document.getElementById('department').value.trim(),
+            subjects
+          };
+          console.log('Teacher registration payload:', body);
+          const res = await fetch('/api/auth/register', {
+            method: 'POST', 
+            headers: { 'Content-Type': 'application/json' }, 
+            body: JSON.stringify(body)
+          });
+          console.log('Response status:', res.status);
+          const data = await res.json();
+          console.log('Response data:', data);
+          alert(data.error || data.message || '✅ Teacher registered successfully!');
+          if (data.success) window.location.href = '/login.html';
+        } else {
+          // Validate student fields
+          const studentId = document.getElementById('studentId').value.trim();
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('emailStudent').value.trim();
+          if (!studentId || !name || !email) {
+            alert('❌ Please fill in all required student fields (Student ID, Name, Email)');
+            return;
+          }
+          
+          // student registration
+          const body = {
+            role: 'student',
+            studentId: studentId,
+            name: name,
+            email: email,
+            password: document.getElementById('password').value,
+            semester: document.getElementById('semester').value.trim(),
+            branch: document.getElementById('branch').value.trim(),
+            section: document.getElementById('section').value.trim(),
+            rollNo: document.getElementById('rollNo').value.trim()
+          };
+          console.log('Student registration payload:', body);
+          const res = await fetch('/api/auth/register', {
+            method: 'POST', 
+            headers: { 'Content-Type': 'application/json' }, 
+            body: JSON.stringify(body)
+          });
+          console.log('Response status:', res.status);
+          const data = await res.json();
+          console.log('Response data:', data);
+          alert(data.error || data.message || '✅ Student registered successfully!');
+          if (data.success) window.location.href = '/login.html';
+        }
+      } catch (err) {
+        console.error('Registration error:', err);
+        alert('❌ Registration failed: ' + err.message);
+      }
+    });
+  </script>
+</body>
+</html>

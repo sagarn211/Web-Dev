@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin Dashboard - Attendance System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold text-gray-800">Admin Dashboard</h1>
+      <button id="logout" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+        Logout
+      </button>
+    </div>
+
+    <!-- Card Assignment -->
+    <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+      <h2 class="text-xl font-semibold mb-4">Assign RFID Card</h2>
+      <form id="cardForm" class="space-y-4">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <input id="cardUid" type="text" placeholder="Card UID" required
+            class="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <input id="studentName" type="text" placeholder="Student Name" required
+            class="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <button type="submit" 
+          class="w-full bg-green-500 text-white p-2 rounded hover:bg-green-600">
+          Assign Card
+        </button>
+      </form>
+      <p id="cardMsg" class="mt-2 text-sm text-center"></p>
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="bg-white rounded-lg shadow-md p-6">
+      <h2 class="text-xl font-semibold mb-4">Recent Attendance</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-3 py-2 text-left">Card UID</th>
+              <th class="px-3 py-2 text-left">Name</th>
+              <th class="px-3 py-2 text-left">Time</th>
+              <th class="px-3 py-2 text-left">Device ID</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Auth check
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+    if (!token || role !== "admin") {
+      window.location.href = "/login.html";
+    }
+
+    // Setup logout
+    document.getElementById("logout").addEventListener("click", () => {
+      localStorage.clear();
+      window.location.href = "/login.html";
+    });
+
+    // Load past attendance
+    async function loadAttendance() {
+      try {
+        const res = await fetch("/api/attendance", {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        const data = await res.json();
+        const tbody = document.getElementById("attendanceTable");
+        tbody.innerHTML = "";
+        data.forEach(r => {
+          tbody.innerHTML += `<tr class="border-b hover:bg-gray-50">
+            <td class="px-3 py-2">${r.uid}</td>
+            <td class="px-3 py-2">${r.name || "-"}</td>
+            <td class="px-3 py-2">${new Date(r.time).toLocaleString()}</td>
+            <td class="px-3 py-2">${r.deviceId || "-"}</td>
+          </tr>`;
+        });
+      } catch (err) {
+        console.error("Failed to load attendance:", err);
+      }
+    }
+    loadAttendance();
+
+    // Socket.IO real-time updates
+    const socket = io();
+    socket.on("new-attendance", (r) => {
+      const tbody = document.getElementById("attendanceTable");
+      const row = document.createElement("tr");
+      row.className = "border-b hover:bg-gray-50";
+      row.innerHTML = `
+        <td class="px-3 py-2">${r.uid}</td>
+        <td class="px-3 py-2">${r.name || '-'}</td>
+        <td class="px-3 py-2">${new Date(r.time).toLocaleString()}</td>
+        <td class="px-3 py-2">${r.deviceId || '-'}</td>
+      `;
+      tbody.insertBefore(row, tbody.firstChild);
+    });
+
+    // Card assignment form
+    document.getElementById("cardForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const uid = document.getElementById("cardUid").value.trim();
+      const name = document.getElementById("studentName").value.trim();
+      try {
+        const res = await fetch("/api/cards", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify({ uid, name, studentId: "" })
+        });
+        const data = await res.json();
+        const msgEl = document.getElementById("cardMsg");
+        if (data.success) {
+          msgEl.textContent = "Card assigned successfully";
+          msgEl.className = "mt-2 text-sm text-center text-green-600";
+          document.getElementById("cardForm").reset();
+        } else {
+          msgEl.textContent = "Error: " + (data.error || "Failed to assign card");
+          msgEl.className = "mt-2 text-sm text-center text-red-600";
+        }
+        setTimeout(() => msgEl.textContent = "", 3000);
+      } catch (err) {
+        console.error("Failed to assign card:", err);
+      }
+    });
+  </script>
+</body>
+</html>

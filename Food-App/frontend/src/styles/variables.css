@@ -1,0 +1,24 @@
+:root{
+  --bg: #f7f7fa;
+  --text: #0f1724;
+  --muted: #6b7280;
+  --card-bg: #ffffff;
+  --border: #e6e9ef;
+  --primary: #2563eb;
+  --primary-contrast: #ffffff;
+  --radius: 12px;
+  --input-bg: #fbfdff;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: #0b1020;
+    --text: #e6eef8;
+    --muted: #9aa6b2;
+    --card-bg: #0f1724;
+    --border: #16202b;
+    --primary: #4f8bff;
+    --primary-contrast: #071133;
+    --input-bg: #08101a;
+  }
+}

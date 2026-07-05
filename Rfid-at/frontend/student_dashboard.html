@@ -1,0 +1,197 @@
+<!-- <!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Student Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.socket.io/4.7.1/socket.io.min.js"></script>
+</head>
+<body class="bg-gray-100 p-8">
+  <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+    <div class="flex justify-between items-center">
+      <h2 class="text-2xl font-bold" id="studentName">Student</h2>
+      <button id="logout" class="bg-red-500 text-white px-3 py-1 rounded">Logout</button>
+    </div>
+
+    <div class="grid grid-cols-3 gap-4 mt-6">
+      <div class="p-4 bg-yellow-50 rounded">
+        <div class="text-sm">Total Lectures</div>
+        <div id="totalLectures" class="text-2xl font-bold">0</div>
+      </div>
+      <div class="p-4 bg-blue-50 rounded">
+        <div class="text-sm">Total Present</div>
+        <div id="totalPresent" class="text-2xl font-bold">0</div>
+      </div>
+      <div class="p-4 bg-green-50 rounded">
+        <div class="text-sm">Attendance %</div>
+        <div id="percentage" class="text-2xl font-bold">0%</div>
+      </div>
+    </div>
+
+    <hr class="my-4">
+
+    <h3 class="font-semibold mb-2">Per-subject Summary</h3>
+    <table class="w-full">
+      <thead class="bg-gray-50">
+        <tr><th class="p-2">Subject</th><th class="p-2">Present</th><th class="p-2">Total</th><th class="p-2">%</th></tr>
+      </thead>
+      <tbody id="subjects"></tbody>
+    </table>
+  </div>
+
+<script>
+const token = localStorage.getItem('token');
+if (!token) { alert('Please login'); location.href='/login.html'; }
+
+async function load() {
+  const res = await fetch('/api/student/dashboard', { headers: { 'Authorization': 'Bearer ' + token }});
+  const data = await res.json();
+  if (data.error) return alert('Error: ' + data.error);
+  document.getElementById('studentName').textContent = data.name || 'Student';
+  document.getElementById('totalLectures').textContent = data.totalLectures;
+  document.getElementById('totalPresent').textContent = data.totalPresent;
+  document.getElementById('percentage').textContent = (data.overallPercentage || 0) + '%';
+  const tbody = document.getElementById('subjects');
+  tbody.innerHTML = '';
+  (data.subjects || []).forEach(s => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="p-2">${s.subject}</td><td class="p-2">${s.totalPresent}</td><td class="p-2">${s.totalLectures}</td><td class="p-2">${s.percentage}%</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// Socket.IO for live updates. server emits 'new-attendance' and 'attendance-updated'
+const socket = io();
+socket.on('connect', () => console.log('socket connected', socket.id));
+socket.on('new-attendance', (r) => {
+  // reload when new attendance happens; server-side filtering is simpler
+  load();
+});
+socket.on('attendance-updated', () => load());
+
+document.getElementById('logout').addEventListener('click', () => { localStorage.clear(); location='/login.html'; });
+
+load();
+</script>
+</body>
+</html> -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Student Portal - Attendance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    .sidebar::-webkit-scrollbar { width: 6px; }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 10px; }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <div class="flex">
+    <aside class="w-64 bg-white h-screen shadow sidebar overflow-auto">
+      <div class="p-4 flex items-center gap-3 border-b">
+        <img id="collegeLogo" src="https://via.placeholder.com/160x50?text=College+Logo" alt="logo" class="w-40" />
+      </div>
+      <div class="p-4 flex items-center gap-3 border-b">
+        <img id="avatar" src="https://i.pravatar.cc/80" alt="avatar" class="w-12 h-12 rounded-full" />
+        <div>
+          <div id="studentName" class="font-semibold">Student Name</div>
+          <div class="text-xs text-gray-500">STUDENT</div>
+        </div>
+      </div>
+
+      <nav class="p-4">
+        <ul class="space-y-2 text-gray-700">
+          <li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded bg-gray-50">Profile</a></li>
+          <li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded bg-blue-50 text-blue-700">📋 Attendance</a></li>
+          <li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded">Courseplan</a></li>
+          <li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded">Notices</a></li>
+          <li><a href="#" class="flex items-center gap-3 px-3 py-2 rounded">Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="flex-1 p-6">
+      <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-semibold">Attendance</h1>
+        <div>
+          <button id="logoutBtn" class="bg-red-500 text-white px-3 py-2 rounded">Logout</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4 mb-6">
+        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded shadow-sm">
+          <div class="text-sm text-yellow-900 font-semibold">TOTAL LECTURES</div>
+          <div id="cardTotalLectures" class="text-2xl font-bold mt-2">0</div>
+        </div>
+        <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded shadow-sm">
+          <div class="text-sm text-blue-900 font-semibold">TOTAL PRESENT</div>
+          <div id="cardTotalPresent" class="text-2xl font-bold mt-2">0</div>
+        </div>
+        <div class="bg-green-50 border-l-4 border-green-400 p-4 rounded shadow-sm">
+          <div class="text-sm text-green-900 font-semibold">ATTENDANCE PERCENTAGE</div>
+          <div id="cardPercentage" class="text-2xl font-bold mt-2">0%</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded shadow p-4">
+        <div class="bg-pink-100 text-pink-800 font-semibold p-3 rounded mb-4">Student's Attendance Report</div>
+        <div class="overflow-auto">
+          <table class="w-full text-left">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="p-3 border">S no.</th>
+                <th class="p-3 border">Subjects</th>
+                <th class="p-3 border">Total Present</th>
+                <th class="p-3 border">Total Lectures</th>
+                <th class="p-3 border">Percentage</th>
+              </tr>
+            </thead>
+            <tbody id="subjectsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+      const token2 = localStorage.getItem("token");
+      const role = localStorage.getItem("role") || "";
+      if (!token2 || role !== "student") { window.location.href = "/login.html"; }
+  
+      async function loadDashboard() {
+        try {
+          const res = await fetch("/api/student/dashboard", { headers: { "Authorization": "Bearer " + token2 }});
+          const data = await res.json();
+          if (data.error) { console.error(data.error); return; }
+  
+          document.getElementById("cardTotalLectures").textContent = data.totalLectures || 0;
+          document.getElementById("cardTotalPresent").textContent = data.totalPresent || 0;
+          document.getElementById("cardPercentage").textContent = (data.overallPercentage || 0) + "%";
+  
+          const tbody = document.getElementById("subjectsTable");
+          tbody.innerHTML = "";
+          data.subjects.forEach((s, idx) => {
+            const row = document.createElement("tr");
+            row.className = "border-b";
+            row.innerHTML = `
+              <td class="p-3">${idx + 1}</td>
+              <td class="p-3">${s.subject}</td>
+              <td class="p-3">${s.totalPresent}</td>
+              <td class="p-3">${s.totalLectures}</td>
+              <td class="p-3">${s.percentage} %</td>
+            `;
+            tbody.appendChild(row);
+          });
+        } catch (err) { console.error("Load dashboard error", err); }
+      }
+  
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.clear(); window.location.href = "/login.html";
+      });
+  
+      loadDashboard();
+    </script>
+</body>
+</html>

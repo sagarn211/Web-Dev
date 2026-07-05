@@ -1,0 +1,37 @@
+*{
+    padding: 0;
+    margin: o;
+}
+
+.bg-grey{
+    background-color: rgb(34, 34, 34);
+}
+
+.m-1{
+    margin: 10px;
+}
+
+.p-1{
+    padding: 12px;
+}
+.flex{
+    display: flex;
+}
+.container{
+    display: flex;
+}
+
+.header{
+    height: 9vh;
+    width: 79vw;
+    background-color: rgb(54, 54, 54);
+    position: fixed;
+}
+
+.invert{
+filter: invert(1);
+}
+
+.rounded{
+    border-radius: 6px;
+}

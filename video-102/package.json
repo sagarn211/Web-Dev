@@ -1,0 +1,21 @@
+{
+  "name": "video-102",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  },
+  "dependencies": {
+    "nodemon": "^3.1.10",
+    "npx": "^10.2.2",
+    "vite": "^7.0.6"
+  }
+}

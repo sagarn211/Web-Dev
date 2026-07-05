@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Teacher Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.socket.io/4.7.1/socket.io.min.js"></script>
+</head>
+<body class="bg-gray-100 p-8">
+  <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+    <h1 class="text-2xl font-bold">Teacher Dashboard</h1>
+    <p class="text-sm text-gray-600">Welcome, <span id="teacherName">Teacher</span></p>
+
+    <div class="mt-6">
+      <h2 class="font-semibold">My Subjects</h2>
+      <ul id="subjectsList" class="list-disc ml-6 mt-2 text-sm text-gray-700"></ul>
+    </div>
+
+    <div class="mt-6">
+      <h2 class="font-semibold">Recent Attendance Events</h2>
+      <div id="recentEvents" class="mt-2 space-y-2 text-sm text-gray-700"></div>
+    </div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem('token');
+    const role = localStorage.getItem('role');
+    if (!token) {
+      alert('Please login first');
+      location.href = '/login.html';
+    }
+    // fetch teacher info
+    (async ()=>{
+      try {
+        const res = await fetch('/api/student/dashboard', { headers: { 'Authorization': 'Bearer ' + token }});
+        const data = await res.json();
+        // the student dashboard endpoint may not suit teachers; if API provides user info then show
+        document.getElementById('teacherName').textContent = data.name || data.user?.name || 'Teacher';
+        const subjects = data.subjects || data.user?.subjects || [];
+        const ul = document.getElementById('subjectsList');
+        if (subjects.length === 0) ul.innerHTML = '<li>No subjects assigned</li>';
+        subjects.forEach(s => { const li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+      } catch (e) {
+        console.error('fetch teacher info err', e);
+      }
+    })();
+
+    // socket for realtime events
+    const socket = io();
+    socket.on('connect', ()=> console.log('socket connected', socket.id));
+    socket.on('new-attendance', (data) => {
+      const div = document.getElementById('recentEvents');
+      const el = document.createElement('div');
+      el.textContent = `${data.name || data.uid} - ${data.subject || data.subjectName || ''} - ${data.present ? 'Present' : 'Absent'}`;
+      div.prepend(el);
+    });
+  </script>
+</body>
+</html>

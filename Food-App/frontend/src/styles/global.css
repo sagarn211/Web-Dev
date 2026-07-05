@@ -1,0 +1,75 @@
+@import './variables.css';
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.auth-page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+.card{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  width:100%;
+  max-width:420px;
+  padding:28px;
+  box-shadow:0 6px 24px rgba(16,24,40,0.06);
+}
+
+.card h2{
+  margin:0 0 16px 0;
+  font-size:20px;
+}
+
+.form-row{display:flex;flex-direction:column;margin-bottom:12px}
+.form-row label{font-size:13px;color:var(--muted);margin-bottom:6px}
+.form-row input{
+  padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);
+  outline:none;font-size:14px
+}
+.form-row input:focus{box-shadow:0 0 0 4px rgba(37,99,235,0.06);border-color:var(--primary)}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid > *{min-width:0}
+
+.form-row{width:100%}
+.form-row input, .input-textarea, .form-row textarea{width:100%;display:block}
+
+.btn-primary{
+  width:100%;padding:10px 12px;border-radius:10px;border:none;background:var(--primary);color:var(--primary-contrast);font-weight:600;font-size:15px;cursor:pointer;margin-top:8px
+}
+
+.muted{color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+.muted a{color:var(--primary);text-decoration:none}
+
+.split-link{display:flex;justify-content:space-between;margin-top:10px;font-size:13px}
+
+/* Partner-specific helpers */
+.switch-row{display:flex;flex-direction:column;align-items:center;margin-bottom:10px;gap:6px}
+.switch-row .links{font-size:13px;color:var(--muted)}
+.switch-row .links a{color:var(--primary);text-decoration:none;margin:0 6px}
+.subtitle{font-size:13px;color:var(--muted);text-align:center;margin-bottom:10px}
+.helper-text{font-size:12px;color:var(--muted);margin-top:6px}
+.field-full{grid-column:1/ -1}
+.input-textarea{min-height:64px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);resize:vertical}
+
+/* Prevent horizontal overflow on very small devices */
+html,body{overflow-x:hidden}
+
+
+@media (max-width:480px){
+  .card{padding:20px;border-radius:10px}
+}
